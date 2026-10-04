@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-sufficient-attention"
+version = "0.1.0"
+description = "Reproducible control experiments for decision-sufficient history attention"
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "scipy>=1.14", "osqp>=1.0", "casadi>=3.6", "matplotlib>=3.9", "pandas>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

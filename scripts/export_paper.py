@@ -1,0 +1,110 @@
+"""Stage 6: export paper numbers (LaTeX macros) and figures from saved results.
+
+Writes Paper/generated/numbers.tex, numbers.json, fig2_convex.pdf, fig3_asv.pdf.
+Every number in the experiment section of the filled manuscript comes from here.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def fmt(value, digits=2):
+    return f"{value:.{digits}f}"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--convex", type=Path, default=ROOT / "results" / "stage5_convex_test")
+    parser.add_argument("--asv", type=Path, default=ROOT / "results" / "stage5_asv_test")
+    parser.add_argument("--kkt", type=Path, default=ROOT / "results" / "stage5_kkt_reuse")
+    parser.add_argument("--reference-length", type=int, default=3200)
+    args = parser.parse_args()
+    out = ROOT / "Paper" / "generated"
+    out.mkdir(parents=True, exist_ok=True)
+    macros = {}
+
+    # ---- convex benchmark ------------------------------------------------
+    cs = json.loads((args.convex / "summary.json").read_text())
+    steps = pd.read_csv(args.convex / "steps.csv")
+    cert = steps[steps.certified]
+    ratio = cert.E / cert.e_psi_actual.clip(lower=1e-15)
+    ccfg = json.loads((args.convex / "config.json").read_text())
+    macros.update({
+        "CvxErrProposed": fmt(cs["p95_err_Proposed"]), "CvxErrRecent": fmt(cs["p95_err_Recent-k"], 1),
+        "CvxErrEst": fmt(cs["p95_err_Est-k"], 1),
+        "CvxRetained": fmt(100 * cs["median_retained_fraction"], 1),
+        "CvxBoundRatioMedian": fmt(float(np.median(ratio)), 1),
+        "CvxBoundRatioLow": fmt(float(np.quantile(ratio, 0.1)), 1),
+        "CvxBoundRatioHigh": fmt(float(np.quantile(ratio, 0.9)), 0),
+        "CvxBoundRatioMin": fmt(float(ratio.min()), 2),
+        "CvxAudited": str(cs["audited"]), "CvxDiscrepancies": str(cs["audit_discrepancies"]),
+        "CvxCertified": fmt(100 * cs["certified_fraction"], 0),
+        "CvxDecisions": str(cs["decisions"]), "CvxSeeds": str(len(cs["seeds"])),
+        "CvxEpsNum": f"10^{{{int(np.log10(ccfg['audit_tolerance']))}}}",
+    })
+
+    # ---- ASV --------------------------------------------------------------
+    asum = json.loads((args.asv / "summary.json").read_text())
+    acfg = json.loads((args.asv / "config.json").read_text())
+    L = str(args.reference_length)
+    t = asum[L]
+    names = {"Full": "Full", "Arrival": "Arr", "Recent-k": "Rec", "Proposed": "Prop"}
+    for method, short in names.items():
+        e = t[method]
+        macros[f"Asv{short}Loaded"] = fmt(e["loaded_pct_median"], 2)
+        macros[f"Asv{short}Err"] = fmt(e["input_error_p95"], 2)
+        macros[f"Asv{short}Time"] = fmt(e["time_ms_p95"], 1)
+        macros[f"Asv{short}Cost"] = f"{e['cost_ratio_mean']:.3f} \\pm {e['cost_ratio_std']:.3f}"
+        macros[f"Asv{short}Backup"] = fmt(e["backup_pct"], 1)
+    p = t["Proposed"]
+    rows = pd.read_pickle(args.asv / "rows.pkl")
+    prop = rows[(rows.method == "Proposed") & (rows.history_length == int(L))]
+    audited = prop[prop.certified & (prop.loaded < prop["count"])]
+    moved = audited[audited.e_eta_actual > 1e-8]
+    asv_ratio = moved.E / moved.e_psi_actual.clip(lower=1e-15)
+    macros.update({
+        "AsvL": L, "AsvLengths": ", ".join(asum.keys()), "AsvSeeds": str(t["Proposed"]["seeds"]),
+        "AsvPropCertified": fmt(p["certified_release_pct"], 1), "AsvPropMiss": fmt(p["deadline_miss_pct"], 1),
+        "AsvAudited": str(p["audited"]), "AsvDiscrepancies": str(p["audit_discrepancies"]),
+        "AsvCostChange": fmt(100 * (p["cost_ratio_mean"] - 1.0), 2),
+        "AsvViolations": str(p["channel_violations"]),
+        "AsvBoundRatioMedian": fmt(float(np.median(asv_ratio)), 1) if len(asv_ratio) else "--",
+        "AsvBoundRatioMin": fmt(float(asv_ratio.min()), 2) if len(asv_ratio) else "--",
+        "AsvEpsNum": f"10^{{{int(np.log10(acfg['attention']['audit_tolerance']))}}}",
+        "AsvDeadline": fmt(acfg["execution"]["deadline_ms"], 0),
+    })
+    for letter, (length, table) in zip("ABC", sorted(asum.items(), key=lambda kv: int(kv[0]))):
+        macros[f"AsvLength{letter}"] = length
+        macros[f"AsvRetained{letter}"] = fmt(table["Proposed"]["loaded_pct_median"], 2)
+        macros[f"AsvPropTime{letter}"] = fmt(table["Proposed"]["time_ms_p95"], 1)
+        macros[f"AsvFullTime{letter}"] = fmt(table["Full"]["time_ms_p95"], 1)
+
+    # ---- shared KKT -------------------------------------------------------
+    k = json.loads((args.kkt / "summary.json").read_text())
+    macros.update({"KktReuse": fmt(k["reuse_ms_median"], 3), "KktFresh": fmt(k["fresh_ms_median"], 2),
+                   "KktRatio": fmt(k["fresh_over_reuse_median"], 1),
+                   "KktErr": "0" if k["rel_error_max"] == 0 else f"{k['rel_error_median']:.1e}",
+                   "KktPoints": str(k["points"])})
+
+    lines = ["% Generated by scripts/export_paper.py; do not edit by hand."]
+    for name, value in macros.items():
+        assert name.isalpha(), name
+        lines.append(f"\\newcommand{{\\{name}}}{{{value}}}")
+    (out / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (out / "numbers.json").write_text(json.dumps(macros, indent=1), encoding="utf-8")
+    shutil.copy(args.convex / "fig2_convex.pdf", out / "fig2_convex.pdf")
+    shutil.copy(args.asv / "fig3_asv.pdf", out / "fig3_asv.pdf")
+    for name, value in macros.items():
+        print(f"{name:24s} {value}")
+
+
+if __name__ == "__main__":
+    main()
