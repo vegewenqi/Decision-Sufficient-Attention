@@ -1,0 +1,307 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+L=200 seed=1 Full: loaded 205/205, err95 0.00, t50 11.9 ms
+L=200 seed=1 Arrival: loaded 8/205, err95 3.08, t50 8.6 ms
+L=200 seed=1 Recent-k: loaded 8/205, err95 1.28, t50 7.6 ms
+L=200 seed=1 Proposed: loaded 18/205, err95 0.04, t50 13.4 ms
+L=200 seed=2 Full: loaded 205/205, err95 0.00, t50 10.7 ms
+L=200 seed=2 Arrival: loaded 8/205, err95 3.73, t50 7.4 ms
+L=200 seed=2 Recent-k: loaded 8/205, err95 2.05, t50 7.1 ms
+L=200 seed=2 Proposed: loaded 18/205, err95 0.02, t50 13.1 ms
+L=200 seed=3 Full: loaded 205/205, err95 0.00, t50 11.0 ms
+L=200 seed=3 Arrival: loaded 8/205, err95 3.43, t50 8.1 ms
+L=200 seed=3 Recent-k: loaded 8/205, err95 1.69, t50 7.8 ms
+L=200 seed=3 Proposed: loaded 18/205, err95 0.02, t50 15.2 ms
+L=200 seed=4 Full: loaded 205/205, err95 0.00, t50 12.8 ms
+L=200 seed=4 Arrival: loaded 8/205, err95 3.58, t50 7.6 ms
+L=200 seed=4 Recent-k: loaded 8/205, err95 1.78, t50 7.0 ms
+L=200 seed=4 Proposed: loaded 18/205, err95 0.03, t50 12.7 ms
+L=200 seed=5 Full: loaded 205/205, err95 0.00, t50 10.4 ms
+L=200 seed=5 Arrival: loaded 8/205, err95 2.92, t50 7.4 ms
+L=200 seed=5 Recent-k: loaded 8/205, err95 1.61, t50 6.9 ms
+L=200 seed=5 Proposed: loaded 18/205, err95 0.03, t50 12.8 ms
+L=200 seed=6 Full: loaded 205/205, err95 0.00, t50 10.5 ms
+L=200 seed=6 Arrival: loaded 8/205, err95 3.68, t50 7.6 ms
+L=200 seed=6 Recent-k: loaded 8/205, err95 1.59, t50 6.9 ms
+L=200 seed=6 Proposed: loaded 18/205, err95 0.02, t50 12.8 ms
+L=200 seed=7 Full: loaded 205/205, err95 0.00, t50 10.8 ms
+L=200 seed=7 Arrival: loaded 8/205, err95 3.50, t50 7.5 ms
+L=200 seed=7 Recent-k: loaded 8/205, err95 2.13, t50 7.0 ms
+L=200 seed=7 Proposed: loaded 18/205, err95 0.05, t50 13.1 ms
+L=200 seed=8 Full: loaded 205/205, err95 0.00, t50 10.4 ms
+L=200 seed=8 Arrival: loaded 8/205, err95 3.37, t50 7.5 ms
+L=200 seed=8 Recent-k: loaded 8/205, err95 1.62, t50 6.8 ms
+L=200 seed=8 Proposed: loaded 18/205, err95 0.04, t50 13.0 ms
+L=200 seed=9 Full: loaded 205/205, err95 0.00, t50 10.5 ms
+L=200 seed=9 Arrival: loaded 8/205, err95 3.54, t50 7.6 ms
+L=200 seed=9 Recent-k: loaded 8/205, err95 1.84, t50 6.9 ms
+L=200 seed=9 Proposed: loaded 18/205, err95 0.02, t50 12.9 ms
+L=200 seed=10 Full: loaded 205/205, err95 0.00, t50 10.4 ms
+L=200 seed=10 Arrival: loaded 8/205, err95 3.03, t50 7.5 ms
+L=200 seed=10 Recent-k: loaded 8/205, err95 1.25, t50 6.8 ms
+L=200 seed=10 Proposed: loaded 18/205, err95 0.04, t50 12.8 ms
+L=800 seed=1 Full: loaded 805/805, err95 0.00, t50 21.5 ms
+L=800 seed=1 Arrival: loaded 8/805, err95 3.08, t50 7.7 ms
+L=800 seed=1 Recent-k: loaded 8/805, err95 1.28, t50 6.9 ms
+L=800 seed=1 Proposed: loaded 18/805, err95 0.04, t50 14.1 ms
+L=800 seed=2 Full: loaded 805/805, err95 0.00, t50 21.5 ms
+L=800 seed=2 Arrival: loaded 8/805, err95 3.73, t50 7.2 ms
+L=800 seed=2 Recent-k: loaded 8/805, err95 2.05, t50 7.1 ms
+L=800 seed=2 Proposed: loaded 18/805, err95 0.02, t50 13.7 ms
+L=800 seed=3 Full: loaded 805/805, err95 0.00, t50 22.7 ms
+L=800 seed=3 Arrival: loaded 8/805, err95 3.43, t50 8.5 ms
+L=800 seed=3 Recent-k: loaded 8/805, err95 1.69, t50 7.0 ms
+L=800 seed=3 Proposed: loaded 18/805, err95 0.02, t50 14.0 ms
+L=800 seed=4 Full: loaded 805/805, err95 0.00, t50 21.4 ms
+L=800 seed=4 Arrival: loaded 8/805, err95 3.58, t50 7.8 ms
+L=800 seed=4 Recent-k: loaded 8/805, err95 1.78, t50 7.1 ms
+L=800 seed=4 Proposed: loaded 18/805, err95 0.03, t50 13.8 ms
+L=800 seed=5 Full: loaded 805/805, err95 0.00, t50 21.5 ms
+L=800 seed=5 Arrival: loaded 8/805, err95 2.92, t50 7.5 ms
+L=800 seed=5 Recent-k: loaded 8/805, err95 1.61, t50 6.9 ms
+L=800 seed=5 Proposed: loaded 18/805, err95 0.03, t50 14.2 ms
+L=800 seed=6 Full: loaded 805/805, err95 0.00, t50 21.5 ms
+L=800 seed=6 Arrival: loaded 8/805, err95 3.68, t50 7.6 ms
+L=800 seed=6 Recent-k: loaded 8/805, err95 1.59, t50 7.0 ms
+L=800 seed=6 Proposed: loaded 18/805, err95 0.02, t50 13.9 ms
+L=800 seed=7 Full: loaded 805/805, err95 0.00, t50 21.5 ms
+L=800 seed=7 Arrival: loaded 8/805, err95 3.50, t50 7.5 ms
+L=800 seed=7 Recent-k: loaded 8/805, err95 2.13, t50 7.2 ms
+L=800 seed=7 Proposed: loaded 18/805, err95 0.05, t50 14.1 ms
+L=800 seed=8 Full: loaded 805/805, err95 0.00, t50 21.5 ms
+L=800 seed=8 Arrival: loaded 8/805, err95 3.37, t50 7.6 ms
+L=800 seed=8 Recent-k: loaded 8/805, err95 1.62, t50 6.9 ms
+L=800 seed=8 Proposed: loaded 18/805, err95 0.04, t50 13.9 ms
+L=800 seed=9 Full: loaded 805/805, err95 0.00, t50 21.3 ms
+L=800 seed=9 Arrival: loaded 8/805, err95 3.54, t50 7.4 ms
+L=800 seed=9 Recent-k: loaded 8/805, err95 1.84, t50 6.9 ms
+L=800 seed=9 Proposed: loaded 18/805, err95 0.02, t50 13.7 ms
+L=800 seed=10 Full: loaded 805/805, err95 0.00, t50 21.6 ms
+L=800 seed=10 Arrival: loaded 8/805, err95 3.03, t50 7.4 ms
+L=800 seed=10 Recent-k: loaded 8/805, err95 1.25, t50 6.9 ms
+L=800 seed=10 Proposed: loaded 18/805, err95 0.04, t50 13.9 ms
+L=3200 seed=1 Full: loaded 3205/3205, err95 0.00, t50 70.7 ms
+L=3200 seed=1 Arrival: loaded 8/3205, err95 3.08, t50 7.6 ms
+L=3200 seed=1 Recent-k: loaded 8/3205, err95 1.28, t50 6.9 ms
+L=3200 seed=1 Proposed: loaded 18/3205, err95 0.04, t50 18.4 ms
+L=3200 seed=2 Full: loaded 3205/3205, err95 0.00, t50 70.6 ms
+L=3200 seed=2 Arrival: loaded 8/3205, err95 3.73, t50 7.2 ms
+L=3200 seed=2 Recent-k: loaded 8/3205, err95 2.05, t50 6.9 ms
+L=3200 seed=2 Proposed: loaded 18/3205, err95 0.02, t50 17.8 ms
+L=3200 seed=3 Full: loaded 3205/3205, err95 0.00, t50 70.9 ms
+L=3200 seed=3 Arrival: loaded 8/3205, err95 3.43, t50 7.8 ms
+L=3200 seed=3 Recent-k: loaded 8/3205, err95 1.69, t50 7.0 ms
+L=3200 seed=3 Proposed: loaded 18/3205, err95 0.02, t50 18.1 ms
+L=3200 seed=4 Full: loaded 3205/3205, err95 0.00, t50 70.5 ms
+L=3200 seed=4 Arrival: loaded 8/3205, err95 3.58, t50 7.6 ms
+L=3200 seed=4 Recent-k: loaded 8/3205, err95 1.78, t50 7.0 ms
+L=3200 seed=4 Proposed: loaded 18/3205, err95 0.03, t50 18.2 ms
+L=3200 seed=5 Full: loaded 3205/3205, err95 0.00, t50 70.7 ms
+L=3200 seed=5 Arrival: loaded 8/3205, err95 2.92, t50 7.4 ms
+L=3200 seed=5 Recent-k: loaded 8/3205, err95 1.61, t50 6.9 ms
+L=3200 seed=5 Proposed: loaded 18/3205, err95 0.03, t50 18.0 ms
+L=3200 seed=6 Full: loaded 3205/3205, err95 0.00, t50 70.7 ms
+L=3200 seed=6 Arrival: loaded 8/3205, err95 3.68, t50 7.6 ms
+L=3200 seed=6 Recent-k: loaded 8/3205, err95 1.59, t50 7.0 ms
+L=3200 seed=6 Proposed: loaded 18/3205, err95 0.02, t50 18.3 ms
+L=3200 seed=7 Full: loaded 3205/3205, err95 0.00, t50 70.8 ms
+L=3200 seed=7 Arrival: loaded 8/3205, err95 3.50, t50 7.5 ms
+L=3200 seed=7 Recent-k: loaded 8/3205, err95 2.13, t50 7.0 ms
+L=3200 seed=7 Proposed: loaded 18/3205, err95 0.05, t50 18.7 ms
+L=3200 seed=8 Full: loaded 3205/3205, err95 0.00, t50 70.7 ms
+L=3200 seed=8 Arrival: loaded 8/3205, err95 3.37, t50 7.5 ms
+L=3200 seed=8 Recent-k: loaded 8/3205, err95 1.62, t50 6.9 ms
+L=3200 seed=8 Proposed: loaded 18/3205, err95 0.04, t50 18.3 ms
+L=3200 seed=9 Full: loaded 3205/3205, err95 0.00, t50 70.6 ms
+L=3200 seed=9 Arrival: loaded 8/3205, err95 3.54, t50 7.5 ms
+L=3200 seed=9 Recent-k: loaded 8/3205, err95 1.84, t50 6.9 ms
+L=3200 seed=9 Proposed: loaded 18/3205, err95 0.02, t50 17.9 ms
+L=3200 seed=10 Full: loaded 3205/3205, err95 0.00, t50 70.8 ms
+L=3200 seed=10 Arrival: loaded 8/3205, err95 3.03, t50 7.4 ms
+L=3200 seed=10 Recent-k: loaded 8/3205, err95 1.25, t50 6.9 ms
+L=3200 seed=10 Proposed: loaded 18/3205, err95 0.04, t50 18.1 ms
+{
+ "200": {
+  "Arrival": {
+   "loaded_pct_median": 3.902439024390244,
+   "input_error_p95": 3.460613241587817,
+   "time_ms_p95": 11.608650092966855,
+   "time_ms_median": 7.639700081199408,
+   "cost_ratio_mean": 1.1612458348165542,
+   "cost_ratio_std": 0.024140284150890968,
+   "backup_pct": 0.035075412136092596,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2851,
+   "seeds": 10
+  },
+  "Full": {
+   "loaded_pct_median": 100.0,
+   "input_error_p95": 6.563599395382464e-07,
+   "time_ms_p95": 18.04877505637705,
+   "time_ms_median": 10.782849974930286,
+   "cost_ratio_mean": 1.0,
+   "cost_ratio_std": 0.0,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2920,
+   "seeds": 10
+  },
+  "Proposed": {
+   "loaded_pct_median": 8.780487804878048,
+   "input_error_p95": 0.03731116449948331,
+   "time_ms_p95": 18.977665132842947,
+   "time_ms_median": 13.036199961788952,
+   "cost_ratio_mean": 1.0001250363804193,
+   "cost_ratio_std": 0.0003890446544497564,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2920,
+   "seeds": 10,
+   "certified_release_pct": 99.76027397260275,
+   "reduced_certified_pct": 99.76027397260275,
+   "audited": 2913,
+   "audit_discrepancies": 0,
+   "bound_over_actual_median": 0.41449471132962906
+  },
+  "Recent-k": {
+   "loaded_pct_median": 3.902439024390244,
+   "input_error_p95": 1.7081037276953013,
+   "time_ms_p95": 10.655469889752569,
+   "time_ms_median": 7.08039989694953,
+   "cost_ratio_mean": 1.0688916186624442,
+   "cost_ratio_std": 0.019511172556316108,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2923,
+   "seeds": 10
+  }
+ },
+ "800": {
+  "Arrival": {
+   "loaded_pct_median": 0.9937888198757764,
+   "input_error_p95": 3.460613241587817,
+   "time_ms_p95": 11.440549977123737,
+   "time_ms_median": 7.600999902933836,
+   "cost_ratio_mean": 1.1612458348165542,
+   "cost_ratio_std": 0.024140284150890968,
+   "backup_pct": 0.035075412136092596,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2851,
+   "seeds": 10
+  },
+  "Full": {
+   "loaded_pct_median": 100.0,
+   "input_error_p95": 6.563599395382464e-07,
+   "time_ms_p95": 26.64648508653044,
+   "time_ms_median": 21.53875003568828,
+   "cost_ratio_mean": 1.0,
+   "cost_ratio_std": 0.0,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2920,
+   "seeds": 10
+  },
+  "Proposed": {
+   "loaded_pct_median": 2.236024844720497,
+   "input_error_p95": 0.037570793228333406,
+   "time_ms_p95": 18.03125492297113,
+   "time_ms_median": 13.908999972045422,
+   "cost_ratio_mean": 1.0000860156103364,
+   "cost_ratio_std": 0.0003726647262718053,
+   "backup_pct": 0.2054794520547945,
+   "deadline_miss_pct": 0.2054794520547945,
+   "channel_violations": 0,
+   "steps": 2920,
+   "seeds": 10,
+   "certified_release_pct": 99.79452054794521,
+   "reduced_certified_pct": 99.79452054794521,
+   "audited": 2914,
+   "audit_discrepancies": 0,
+   "bound_over_actual_median": 0.4320065030008138
+  },
+  "Recent-k": {
+   "loaded_pct_median": 0.9937888198757764,
+   "input_error_p95": 1.7081037276953013,
+   "time_ms_p95": 10.221290052868426,
+   "time_ms_median": 6.983399856835604,
+   "cost_ratio_mean": 1.0688916186624442,
+   "cost_ratio_std": 0.019511172556316108,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2923,
+   "seeds": 10
+  }
+ },
+ "3200": {
+  "Arrival": {
+   "loaded_pct_median": 0.24960998439937598,
+   "input_error_p95": 3.460613241587817,
+   "time_ms_p95": 11.340049910359085,
+   "time_ms_median": 7.454699836671352,
+   "cost_ratio_mean": 1.1612458348165542,
+   "cost_ratio_std": 0.024140284150890968,
+   "backup_pct": 0.035075412136092596,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2851,
+   "seeds": 10
+  },
+  "Full": {
+   "loaded_pct_median": 100.0,
+   "input_error_p95": 6.563599395382464e-07,
+   "time_ms_p95": 75.90050982544197,
+   "time_ms_median": 70.69814996793866,
+   "cost_ratio_mean": 1.0,
+   "cost_ratio_std": 0.0,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 3.767123287671233,
+   "channel_violations": 0,
+   "steps": 2920,
+   "seeds": 10
+  },
+  "Proposed": {
+   "loaded_pct_median": 0.5616224648985959,
+   "input_error_p95": 0.037570793228333406,
+   "time_ms_p95": 22.11346003459766,
+   "time_ms_median": 18.216450116597116,
+   "cost_ratio_mean": 1.0000860156103364,
+   "cost_ratio_std": 0.0003726647262718053,
+   "backup_pct": 0.2054794520547945,
+   "deadline_miss_pct": 0.2054794520547945,
+   "channel_violations": 0,
+   "steps": 2920,
+   "seeds": 10,
+   "certified_release_pct": 99.79452054794521,
+   "reduced_certified_pct": 99.79452054794521,
+   "audited": 2914,
+   "audit_discrepancies": 0,
+   "bound_over_actual_median": 0.4320065030008138
+  },
+  "Recent-k": {
+   "loaded_pct_median": 0.24960998439937598,
+   "input_error_p95": 1.7081037276953013,
+   "time_ms_p95": 10.059310006909074,
+   "time_ms_median": 6.933100055903196,
+   "cost_ratio_mean": 1.0688916186624442,
+   "cost_ratio_std": 0.019511172556316108,
+   "backup_pct": 0.0,
+   "deadline_miss_pct": 0.0,
+   "channel_violations": 0,
+   "steps": 2923,
+   "seeds": 10
+  }
+ }
+}
+Saved run: C:\Users\Wenqi\Desktop\Decision-Sufficient-Attention\results\stage5_asv_test

@@ -1,0 +1,28 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+seed 1: 11 points
+seed 2: 22 points
+seed 3: 33 points
+seed 4: 44 points
+seed 5: 55 points
+seed 6: 66 points
+seed 7: 77 points
+seed 8: 88 points
+seed 9: 99 points
+seed 10: 100 points
+{
+ "points": 100,
+ "history_length": 800,
+ "reuse_ms_median": 0.052225019317120314,
+ "fresh_ms_median": 0.4791999817825854,
+ "fresh_over_reuse_median": 9.19625728502513,
+ "rel_error_median": 0.0,
+ "rel_error_max": 0.0,
+ "kkt_size_median": 292.0,
+ "note": "F_theta is assembled with the attention linearization; both timings exclude it equally."
+}

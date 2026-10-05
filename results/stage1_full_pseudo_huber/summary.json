@@ -1,0 +1,48 @@
+{
+  "experiment": "stage1_full_convex",
+  "stage": 1,
+  "method": "Full",
+  "seed": 7,
+  "steps": 100,
+  "loss": "pseudo_huber",
+  "history_start": 41,
+  "history_end": 140,
+  "mpc_solved_steps": 100,
+  "estimator_converged_steps": 100,
+  "kkt_supported_steps": 100,
+  "active_constraint_steps": 25,
+  "max_estimator_gradient_norm": 2.1251101535402603e-10,
+  "max_mpc_primal_residual": 1.7393394730504757e-15,
+  "max_mpc_dual_residual": 6.039613253960852e-14,
+  "max_state_violation": 0.0,
+  "max_input_violation": 5.551115123125783e-16,
+  "constraint_violating_steps": 0,
+  "audit_tolerance": 1e-05,
+  "tracking_rmse_position": 0.5411475086849578,
+  "total_stage_cost": 251.08485041245893,
+  "final_state": [
+    -0.4999563650577684,
+    -0.00010141517191680771
+  ],
+  "final_reference": [
+    -0.5,
+    0.0
+  ],
+  "final_tracking_error": 0.00011040400934055537,
+  "true_eta": [
+    0.35,
+    -0.25
+  ],
+  "final_eta": [
+    0.3462036523013406,
+    -0.24382092418857523
+  ],
+  "final_eta_error": 0.007252119258013554,
+  "diagnostic_time_ms": {
+    "median": 1.3498000334948301,
+    "p95": 2.539804950356483,
+    "max": 3.302800003439188
+  },
+  "claim": "Functionality smoke only; no attention benefit, omission certificate, robust safety or real-time claim.",
+  "passed": true
+}

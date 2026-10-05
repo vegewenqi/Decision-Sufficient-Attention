@@ -1,0 +1,150 @@
+{
+  "name": "stage1_full_convex",
+  "stage": 1,
+  "seed": 7,
+  "steps": 100,
+  "sample_time": 0.2,
+  "initial_history": 40,
+  "model": {
+    "A0": [
+      [
+        1.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.94
+      ]
+    ],
+    "A_directions": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.0
+        ]
+      ]
+    ],
+    "B": [
+      [
+        0.0
+      ],
+      [
+        0.2
+      ]
+    ],
+    "eta_true": [
+      0.35,
+      -0.25
+    ],
+    "x0": [
+      1.6,
+      0.0
+    ]
+  },
+  "observations": {
+    "exciting_prefix": 30,
+    "noise_bound": 0.02
+  },
+  "estimator": {
+    "loss": "pseudo_huber",
+    "alpha": 0.5,
+    "delta": 0.15,
+    "prior_mean": [
+      0.0,
+      0.0
+    ],
+    "prior_precision": [
+      [
+        0.2,
+        0.0
+      ],
+      [
+        0.0,
+        0.2
+      ]
+    ],
+    "tolerance": 1e-09,
+    "max_iterations": 60
+  },
+  "mpc": {
+    "horizon": 10,
+    "Q": [
+      [
+        8.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "R": [
+      [
+        0.25
+      ]
+    ],
+    "Q_terminal": [
+      [
+        12.0,
+        0.0
+      ],
+      [
+        0.0,
+        2.0
+      ]
+    ],
+    "state_lower": [
+      -2.5,
+      -1.2
+    ],
+    "state_upper": [
+      2.5,
+      1.2
+    ],
+    "input_lower": [
+      -0.8
+    ],
+    "input_upper": [
+      0.8
+    ],
+    "solver_tolerance": 1e-07
+  },
+  "reference": [
+    {
+      "start_step": 0,
+      "state": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "start_step": 35,
+      "state": [
+        0.8,
+        0.0
+      ]
+    },
+    {
+      "start_step": 70,
+      "state": [
+        -0.5,
+        0.0
+      ]
+    }
+  ],
+  "audit_tolerance": 1e-05
+}

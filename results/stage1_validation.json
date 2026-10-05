@@ -1,0 +1,175 @@
+{
+  "completed_stage": 1,
+  "tests_passed": 23,
+  "dependency_check": "passed",
+  "environment": {
+    "python": "3.12.14",
+    "executable": "C:\\Users\\Wenqi\\Desktop\\Decision-Sufficient-Attention\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "osqp": "1.1.3",
+      "casadi": "3.8.1",
+      "matplotlib": "3.11.2",
+      "pandas": "3.0.6",
+      "pytest": "9.1.1"
+    },
+    "osqp": {
+      "status": "solved",
+      "solution": 2.000000000000091
+    },
+    "ipopt": {
+      "status": "Solve_Succeeded",
+      "solution": 1.9999999997613211
+    },
+    "automatic_differentiation": "passed"
+  },
+  "runs": {
+    "stage1_full_quartic": {
+      "experiment": "stage1_full_convex",
+      "stage": 1,
+      "method": "Full",
+      "seed": 7,
+      "steps": 100,
+      "loss": "quartic",
+      "history_start": 41,
+      "history_end": 140,
+      "mpc_solved_steps": 100,
+      "estimator_converged_steps": 100,
+      "kkt_supported_steps": 100,
+      "active_constraint_steps": 25,
+      "max_estimator_gradient_norm": 9.092850987882326e-10,
+      "max_mpc_primal_residual": 1.7394157823606652e-15,
+      "max_mpc_dual_residual": 2.842170943040401e-14,
+      "max_state_violation": 0.0,
+      "max_input_violation": 5.551115123125783e-16,
+      "constraint_violating_steps": 0,
+      "audit_tolerance": 1e-05,
+      "tracking_rmse_position": 0.5411480521975048,
+      "total_stage_cost": 251.08512571104072,
+      "final_state": [
+        -0.49995753869903387,
+        -0.00010138787316813034
+      ],
+      "final_reference": [
+        -0.5,
+        0.0
+      ],
+      "final_tracking_error": 0.00010992025702887318,
+      "true_eta": [
+        0.35,
+        -0.25
+      ],
+      "final_eta": [
+        0.346231277862268,
+        -0.24386447313238072
+      ],
+      "final_eta_error": 0.007200552513155454,
+      "diagnostic_time_ms": {
+        "median": 1.3413999695330858,
+        "p95": 2.562770096119493,
+        "max": 3.9045000448822975
+      },
+      "claim": "Functionality smoke only; no attention benefit, omission certificate, robust safety or real-time claim.",
+      "passed": true
+    },
+    "stage1_full_pseudo_huber": {
+      "experiment": "stage1_full_convex",
+      "stage": 1,
+      "method": "Full",
+      "seed": 7,
+      "steps": 100,
+      "loss": "pseudo_huber",
+      "history_start": 41,
+      "history_end": 140,
+      "mpc_solved_steps": 100,
+      "estimator_converged_steps": 100,
+      "kkt_supported_steps": 100,
+      "active_constraint_steps": 25,
+      "max_estimator_gradient_norm": 2.1251101535402603e-10,
+      "max_mpc_primal_residual": 1.7393394730504757e-15,
+      "max_mpc_dual_residual": 6.039613253960852e-14,
+      "max_state_violation": 0.0,
+      "max_input_violation": 5.551115123125783e-16,
+      "constraint_violating_steps": 0,
+      "audit_tolerance": 1e-05,
+      "tracking_rmse_position": 0.5411475086849578,
+      "total_stage_cost": 251.08485041245893,
+      "final_state": [
+        -0.4999563650577684,
+        -0.00010141517191680771
+      ],
+      "final_reference": [
+        -0.5,
+        0.0
+      ],
+      "final_tracking_error": 0.00011040400934055537,
+      "true_eta": [
+        0.35,
+        -0.25
+      ],
+      "final_eta": [
+        0.3462036523013406,
+        -0.24382092418857523
+      ],
+      "final_eta_error": 0.007252119258013554,
+      "diagnostic_time_ms": {
+        "median": 1.3498000334948301,
+        "p95": 2.539804950356483,
+        "max": 3.302800003439188
+      },
+      "claim": "Functionality smoke only; no attention benefit, omission certificate, robust safety or real-time claim.",
+      "passed": true
+    },
+    "stage1_seed11": {
+      "experiment": "stage1_full_convex",
+      "stage": 1,
+      "method": "Full",
+      "seed": 11,
+      "steps": 100,
+      "loss": "quartic",
+      "history_start": 41,
+      "history_end": 140,
+      "mpc_solved_steps": 100,
+      "estimator_converged_steps": 100,
+      "kkt_supported_steps": 100,
+      "active_constraint_steps": 25,
+      "max_estimator_gradient_norm": 9.772173330646034e-10,
+      "max_mpc_primal_residual": 1.7411089808234597e-15,
+      "max_mpc_dual_residual": 2.4868995751603507e-14,
+      "max_state_violation": 0.0,
+      "max_input_violation": 5.551115123125783e-16,
+      "constraint_violating_steps": 0,
+      "audit_tolerance": 1e-05,
+      "tracking_rmse_position": 0.5411711690842456,
+      "total_stage_cost": 251.10257396951923,
+      "final_state": [
+        -0.5000236599772393,
+        -0.00010219383942816195
+      ],
+      "final_reference": [
+        -0.5,
+        0.0
+      ],
+      "final_tracking_error": 0.00010489697488504175,
+      "true_eta": [
+        0.35,
+        -0.25
+      ],
+      "final_eta": [
+        0.34379517289804756,
+        -0.246366447599535
+      ],
+      "final_eta_error": 0.007190450779474692,
+      "diagnostic_time_ms": {
+        "median": 1.1846498819068074,
+        "p95": 2.3902447894215584,
+        "max": 6.1085999477654696
+      },
+      "claim": "Functionality smoke only; no attention benefit, omission certificate, robust safety or real-time claim.",
+      "passed": true
+    }
+  },
+  "independent_review": "Passed: causal data, plant equations, KKT signs, saved records and configuration hashes checked."
+}
