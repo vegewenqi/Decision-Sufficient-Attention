@@ -55,6 +55,15 @@ Copy-Item configs/asv_envelopes_L200.json configs/asv_envelopes_L3200.json
 
 每个结果目录都包含 `config.json`（实际配置）、`manifest.json`（环境、依赖版本、源码哈希）、`summary.json`（论文统计量）、逐步数据（`steps.csv` 或 `rows.csv`/`rows.pkl`）和图。
 
+## 只重画图（不重跑实验）
+
+```powershell
+.\.venv\Scripts\python.exe scripts/plot_fig2.py      # 默认读 results/stage5_convex_test
+.\.venv\Scripts\python.exe scripts/plot_fig3.py      # 默认读 results/stage5_asv_test
+```
+
+两个脚本都直接读取已保存的结果，在结果目录写出 png/pdf，并把 pdf 复制到 `Paper/generated/`（回填稿件引用的就是这里）。必须用 `.venv` 里的 Python 运行，系统里没有全局 Python。`plot_fig2.py` 可以加 `--context regulate` 或 `--seed 3`，改为画其他情境或其他种子。
+
 ## 实验设计
 
 ### 凸算例（`configs/convex_benchmark.json`）
@@ -116,6 +125,7 @@ tests/     39 项数值检查（导数、包络覆盖、KKT 有限差分、证�
 - `configs/asv_moored.json`、`results/stage5_asv_test_moored`：上一版 ASV 场景，没有扰动段。在那个场景中 Arrival 与 Full 一样准确，因此被替换。
 - `results/stage5_asv_test_infokey`：使用信息型 key 的同一批实验，与论文定义的梯度 key 结果等价。
 - `configs/asv_relative.json`、`estimation/asv_factors.py`、`estimation/nonlinear_cache.py`：水流作用于相对水速（残差对 `eta` 非线性）的探索模型，包络已有测试覆盖。这个模型下 Arrival 依然准确，因此未采用。
+- `results/stage2_convex_test`：第二阶段检查点时的凸算例运行，数字与正式结果 `results/stage5_convex_test` 相同，但已被后者取代。
 - `configs/dev/`：开发种子上的场景调试配置。
 - `scripts/run_asv_full.py`、`evaluation/asv_loop.py`：阶段 3 的 Full 基线脚本，不含扰动标记。
 - `scripts/run_full_smoke.py`、`configs/convex_smoke.json`、`results/stage1_*`：阶段 1 的环境与最小闭环检查。

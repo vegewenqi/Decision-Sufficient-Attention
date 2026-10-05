@@ -103,10 +103,21 @@ def plot_fig2(run: Path, seed=None, context="setpoint") -> None:
     plt.close(fig)
 
 
+def publish(run: Path, stem: str) -> None:
+    """Copy the redrawn figure to Paper/generated, where the filled manuscript includes it."""
+    import shutil
+    target = ROOT / "Paper" / "generated"
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copy(run / f"{stem}.pdf", target / f"{stem}.pdf")
+    print(f"saved {run / (stem + '.png')} and {target / (stem + '.pdf')}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
+    parser.add_argument("run", type=Path, nargs="?", default=ROOT / "results" / "stage5_convex_test",
+                        help="result directory (default: the final paper run)")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--context", default="setpoint")
     args = parser.parse_args()
     plot_fig2(args.run, args.seed, args.context)
+    publish(args.run, "fig2_convex")

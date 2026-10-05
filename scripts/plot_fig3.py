@@ -84,5 +84,16 @@ def plot_fig3(run: Path):
     plt.close(fig)
 
 
+def publish(run: Path, stem: str) -> None:
+    """Copy the redrawn figure to Paper/generated, where the filled manuscript includes it."""
+    import shutil
+    target = ROOT / "Paper" / "generated"
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.copy(run / f"{stem}.pdf", target / f"{stem}.pdf")
+    print(f"saved {run / (stem + '.png')} and {target / (stem + '.pdf')}")
+
+
 if __name__ == "__main__":
-    plot_fig3(Path(sys.argv[1]))
+    run = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "stage5_asv_test"
+    plot_fig3(run)
+    publish(run, "fig3_asv")
