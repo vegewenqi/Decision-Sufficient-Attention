@@ -87,13 +87,13 @@ def plot_fig2(run: Path, seed=None, context="setpoint") -> None:
                          s=2.0, marker="s", color=COLORS[method], linewidths=0, alpha=0.9, zorder=2)
             
         ax_a.text(t[-1] + 0.2, offset + (d_height + s_height + tail_height) / 2, LABELS[method], 
-                  va="center", ha="left", fontsize=7, color="0.15")
+                  va="center", ha="left", fontsize=6.5, color="0.15")
 
     # --- 2. 融合版：隐藏刻度和边框，将关键索引写入 Y 轴名称 ---
     ax_a.spines["left"].set_visible(False)  # 隐藏左侧实线
     ax_a.set_yticks([])                     # 完全隐藏刻度数字和短线
     
-    ax_a.set_ylabel("Factor Index $i$ \n(boundaries: 0, 50, 65, 239)", fontsize=7, labelpad=4)
+    ax_a.set_ylabel("Factor Index $j$ \n(boundaries: 0, 50, 65, 239)", fontsize=6.5, labelpad=4)
     ax_a.set_xlim(t[0] - 0.1, t[-1] + 1.5)
     ax_a.set_ylim(0, len(methods) * lane - 6)
     plt.setp(ax_a.get_xticklabels(), visible=False)
@@ -102,9 +102,9 @@ def plot_fig2(run: Path, seed=None, context="setpoint") -> None:
     handles = [plt.Rectangle((0, 0), 1, 1, color=shade, lw=0) for _, shade in BLOCKS]
     handles.append(plt.Rectangle((0, 0), 1, 1, color="#f2f2f0", lw=0))
     ax_a.legend(handles, ["damping block", "stiffness block", "weak/recent"],
-                loc="upper left", fontsize=6, frameon=False, ncol=3, 
+                loc="upper left", fontsize=6.5, frameon=False, ncol=3, 
                 bbox_to_anchor=(0.04, 1.12), handlelength=1.2, columnspacing=1.0)
-    ax_a.set_title("(a)", loc="center", fontsize=8, pad=13)
+    ax_a.set_title("(a)", loc="center", fontsize=6.5, pad=13)
 
     # --- Panel (b) ---
     ax_b = fig.add_subplot(grid[1], sharex=ax_a)
@@ -117,34 +117,34 @@ def plot_fig2(run: Path, seed=None, context="setpoint") -> None:
     ax_b.axhline(threshold, color="#B33B35", lw=1.0, ls=":", zorder=1)
     ax_b.annotate(r"$1-\beta_t$", xy=(0.98, threshold),
                   xycoords=("axes fraction", "data"), xytext=(0, -11),
-                  textcoords="offset points", ha="right", va="bottom", color="#9C2F2A")
+                  textcoords="offset points", ha="right", va="bottom", color="#9C2F2A", fontsize=6.5)
     
-    ax_b.set_ylabel("Normalized\nsignature error", fontsize=7)
-    ax_b.legend(fontsize=7, frameon=False, loc="lower left", ncol=3)
+    ax_b.set_ylabel("Normalized\nsignature error", fontsize=6.5)
+    ax_b.legend(fontsize=6.5, frameon=False, loc="lower left", ncol=3)
     ax_b.set_ylim(1e-4, 3)
-    ax_b.set_title("(b)", loc="center", fontsize=8)
+    ax_b.set_title("(b)", loc="center", fontsize=6.5)
     plt.setp(ax_b.get_xticklabels(), visible=False)
 
     # --- Panel (c) ---
     ax_c = fig.add_subplot(grid[2], sharex=ax_a)
     for method in methods:
         err = np.maximum([s[f"err_{method}"] for s in steps], 1e-4)
-        ax_c.semilogy(t, err, color=COLORS[method], lw=1.0, marker=MARKERS[method], ms=2,  # 稍微增大marker
+        ax_c.semilogy(t, err, color=COLORS[method], lw=1.0, marker=MARKERS[method], ms=1.5,  # 稍微增大marker
                       markevery=3, label=LABELS[method])
         
     ax_c.axhline(1, color="0.45", lw=0.75, ls=":", zorder=1)
     ax_c.annotate(r"$1$", xy=(0.98, 1), xycoords=("axes fraction", "data"),
-                  xytext=(0, -2), textcoords="offset points", ha="right", va="top", color="0.35")
+                  xytext=(0, -2), textcoords="offset points", ha="right", va="top", color="0.35", fontsize=6.5)
     ax_c.set_ylabel("Normalized input error\n" + r"$|u_t-u_t^{\mathrm{F}}|/\delta_{u,t}$",
-                    labelpad=4, linespacing=1.2)
-    ax_c.set_xlabel("Time [s]", fontsize=7)
+                    labelpad=4, linespacing=1.2, fontsize=6.5)
+    ax_c.set_xlabel("Time [s]", fontsize=6.5)
     ax_c.set_ylim(1e-6, 300)
-    ax_c.legend(fontsize=7, frameon=False, loc="lower right", ncol=3)
-    ax_c.set_title("(c)", loc="center", fontsize=8)
+    ax_c.legend(fontsize=6.5, frameon=False, loc="lower right", ncol=3)
+    ax_c.set_title("(c)", loc="center", fontsize=6.5)
 
     # --- 全局格式化与对齐 ---
     for axis in (ax_a, ax_b, ax_c):
-        axis.tick_params(labelsize=6.5)
+        axis.tick_params(labelsize=6.2)
         
     for axis in (ax_b, ax_c):
         axis.yaxis.set_major_locator(LogLocator(base=10, numticks=5))
