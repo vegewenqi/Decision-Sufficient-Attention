@@ -11,7 +11,7 @@ from dsa.models.convex import system_matrix
 
 def test_full_loop_record_is_causal_and_matches_plant(tmp_path):
     root = Path(__file__).resolve().parents[1]
-    config = json.loads((root / "configs" / "convex_smoke.json").read_text())
+    config = json.loads((root / "tests" / "data" / "convex_smoke.json").read_text())
     config["steps"] = 8
     output = tmp_path / "full"
     summary = run_full_loop(config, output, root, plot=False)

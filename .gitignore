@@ -6,3 +6,6 @@ __pycache__/
 .mplconfig/
 build/
 dist/
+
+# Development history and manuscript drafts kept locally, not published
+archive/

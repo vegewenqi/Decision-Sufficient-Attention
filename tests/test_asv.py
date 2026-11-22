@@ -1,4 +1,4 @@
-"""Stage 3: ASV model consistency checks."""
+"""ASV model consistency checks."""
 
 import json
 from pathlib import Path

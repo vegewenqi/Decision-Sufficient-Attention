@@ -1,4 +1,4 @@
-"""Stage 4/5: Full, Arrival, Recent-k, Proposed on the ASV route (paired seeds).
+"""ASV case study (Sec. VII-B, Fig. 3, Table I): Full, Arrival, Recent-k, Proposed on the ASV route (paired seeds).
 
 Runs serially (timing), writes rows.csv, summary.json (Table I quantities per
 history length) and a Fig. 3 draft. Envelopes: configs/asv_envelopes_L{L}.json.
@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import sys
 import warnings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,8 +102,9 @@ def main():
     save(output / "summary.json", summary)
     print(json.dumps(summary, indent=1))
     try:
-        from plot_fig3 import plot_fig3
-        plot_fig3(output)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from plot_fig3 import plot
+        plot(output, output)
     except Exception as error:  # plotting is optional for development runs
         print(f"plot skipped: {error}")
     print(f"Saved run: {output}")

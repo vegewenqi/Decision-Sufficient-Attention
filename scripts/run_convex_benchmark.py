@@ -1,4 +1,4 @@
-"""Stage 2 convex benchmark: Proposed vs Recent-k vs Est-k, certificate audit.
+"""Convex benchmark (Sec. VII-A, Fig. 2): Proposed vs Recent-k vs Est-k, certificate audit.
 
 Writes config.json, manifest.json, episodes.json, summary.json and steps.csv
 into a new run directory, then draws the Fig. 2 draft.
@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import sys
 from time import perf_counter
 import warnings
 
@@ -35,7 +36,7 @@ def main() -> None:
     seeds = (config["seeds"][args.seeds] if args.seeds in config["seeds"]
              else [int(s) for s in args.seeds.split(",")])
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    output = (args.output or ROOT / "results" / f"stage2_convex_{args.seeds}_{stamp}").resolve()
+    output = (args.output or ROOT / "results" / f"convex_benchmark_{args.seeds}_{stamp}").resolve()
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
     output.mkdir(parents=True)
@@ -68,6 +69,7 @@ def main() -> None:
     save(output / "manifest.json", manifest)
     print(json.dumps({k: v for k, v in summary.items() if k != "by_context"}, indent=1))
     if not args.no_plot:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
         from plot_fig2 import plot_fig2
         plot_fig2(output)
     print(f"Saved run: {output}")

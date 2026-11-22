@@ -33,7 +33,7 @@ def main():
     parser.add_argument("--history-length", type=int, default=800)
     parser.add_argument("--points", type=int, default=100)
     parser.add_argument("--repeats", type=int, default=20)
-    parser.add_argument("--output", type=Path, default=ROOT / "results" / "stage5_kkt_reuse")
+    parser.add_argument("--output", type=Path, default=ROOT / "results" / "kkt_reuse")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     env = Envelopes.from_json(json.loads((ROOT / "configs" / f"asv_envelopes_L{args.history_length}.json").read_text()))

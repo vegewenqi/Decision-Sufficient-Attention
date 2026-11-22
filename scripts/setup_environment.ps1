@@ -20,5 +20,5 @@ if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Project installation failed.' }
 & $venvPython -m pip check
 if ($LASTEXITCODE -ne 0) { throw 'Dependency check failed.' }
-& $venvPython scripts/check_environment.py --output results/environment.json
+& $venvPython scripts/check_environment.py
 if ($LASTEXITCODE -ne 0) { throw 'Solver environment check failed.' }

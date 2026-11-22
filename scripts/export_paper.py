@@ -1,13 +1,11 @@
-"""Stage 6: export paper numbers (LaTeX macros) and figures from saved results.
+"""Export every number quoted in Section VII of the paper from the saved results.
 
-Writes Paper/generated/numbers.tex, numbers.json, fig2_convex.pdf, fig3_asv.pdf.
-Every number in the experiment section of the filled manuscript comes from here.
+Writes results/paper_numbers/numbers.tex (LaTeX macros) and numbers.json.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import shutil
 from pathlib import Path
 
 import numpy as np
@@ -22,12 +20,12 @@ def fmt(value, digits=2):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--convex", type=Path, default=ROOT / "results" / "stage5_convex_test")
-    parser.add_argument("--asv", type=Path, default=ROOT / "results" / "stage5_asv_test")
-    parser.add_argument("--kkt", type=Path, default=ROOT / "results" / "stage5_kkt_reuse")
+    parser.add_argument("--convex", type=Path, default=ROOT / "results" / "convex_benchmark")
+    parser.add_argument("--asv", type=Path, default=ROOT / "results" / "asv")
+    parser.add_argument("--kkt", type=Path, default=ROOT / "results" / "kkt_reuse")
     parser.add_argument("--reference-length", type=int, default=3200)
     args = parser.parse_args()
-    out = ROOT / "Paper" / "generated"
+    out = ROOT / "results" / "paper_numbers"
     out.mkdir(parents=True, exist_ok=True)
     macros = {}
 
@@ -100,8 +98,6 @@ def main():
         lines.append(f"\\newcommand{{\\{name}}}{{{value}}}")
     (out / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
     (out / "numbers.json").write_text(json.dumps(macros, indent=1), encoding="utf-8")
-    shutil.copy(args.convex / "fig2_convex.pdf", out / "fig2_convex.pdf")
-    shutil.copy(args.asv / "fig3_asv.pdf", out / "fig3_asv.pdf")
     for name, value in macros.items():
         print(f"{name:24s} {value}")
 
