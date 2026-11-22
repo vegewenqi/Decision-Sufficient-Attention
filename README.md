@@ -2,9 +2,9 @@
 
 Code for the paper
 
-> **What History Does Control Actually Need? Decision-Sufficient Attention for MPC-RL**
-> Wenqi Cai, Kai Wang, Muhammad Bakr Abdelghany, Kyriakos G. Vamvoudakis, Sébastien Gros, and Anthony Tzes.
-> Submitted to *IEEE Transactions on Automatic Control*, 2026.
+> **Decision-Sufficient History Attention for Model Predictive Control**
+> Wenqi Cai, Muhammad Bakr Abdelghany, Kai Wang, Kyriakos G. Vamvoudakis, Sébastien Gros, and Anthony Tzes.
+> Submitted to *Automatica*, 2026.
 
 It contains everything needed to reproduce the numerical evaluation (Section VII): the estimator, MPC and attention implementation, the experiment configurations, the saved results behind every figure and table, and the scripts that turn those results into the paper's numbers and figures.
 
@@ -45,7 +45,7 @@ All methods share the same estimator, MPC, solver settings, release verifier, ba
 
 - **Convex benchmark** (800 decisions, 10 test seeds × 2 contexts): 95th-percentile first-input error / δ<sub>u</sub> is 0.43 for Proposed, 11.3 for Est-*k* and 46.3 for Recent-*k*. Proposed certifies every decision while retaining a median 8.3 % of the factors. The bound always exceeds the realized error (median ratio 3.4, minimum 1.09), and the offline audit finds no violation.
 
-![Fig. 3: ASV case study](results/asv/fig3_asv.png)
+![Fig. 3: ASV case study](results/asv/fig3_asv_1.png)
 
 - **ASV** (10 paired test seeds, history length 3200 blocks):
 
@@ -147,9 +147,9 @@ If you use this code, please cite the paper:
 
 ```bibtex
 @article{cai2026decision,
-  title   = {What History Does Control Actually Need? Decision-Sufficient Attention for {MPC-RL}},
-  author  = {Cai, Wenqi and Wang, Kai and Abdelghany, Muhammad Bakr and Vamvoudakis, Kyriakos G. and Gros, S{\'e}bastien and Tzes, Anthony},
-  journal = {Submitted to IEEE Transactions on Automatic Control},
+  title   = {Decision-Sufficient History Attention for Model Predictive Control},
+  author  = {Cai, Wenqi and Abdelghany, Muhammad Bakr and Wang, Kai and Vamvoudakis, Kyriakos G. and Gros, S{\'e}bastien and Tzes, Anthony},
+  journal = {Submitted to Automatica},
   year    = {2026}
 }
 ```
