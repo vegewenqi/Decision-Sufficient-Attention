@@ -42,7 +42,7 @@ All methods share the same estimator, MPC, solver settings, release verifier, ba
 
 ### Main results
 
-<img src="results/convex_benchmark/fig2_convex.png" alt="Fig. 2: convex benchmark" width="600">
+<img src="results/convex_benchmark/fig2_convex.png" alt="Fig. 2: convex benchmark" width="430">
 
 - **Convex benchmark** (800 decisions, 10 test seeds × 2 contexts): 95th-percentile first-input error / δ<sub>u</sub> is 0.43 for Proposed, 11.3 for Est-*k* and 46.3 for Recent-*k*. Proposed certifies every decision while retaining a median 8.3 % of the factors. The bound always exceeds the realized error (median ratio 3.4, minimum 1.09), and the offline audit finds no violation.
 
